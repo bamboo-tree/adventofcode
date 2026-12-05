@@ -37,12 +37,24 @@ class Main {
             .map(x -> x.getKey())
             .collect(Collectors.toList());
 
-        // multiply the top 3 values and print result
-        int result = arr
+        // multiply the most common values and print result
+        int mostCommon = arr
             .subList(arr.size()-3, arr.size())
             .stream()
             .map(x -> Integer.parseInt(x))
             .reduce(1, (x, y) -> x*y);
-        System.out.println(result);
+
+        // multiply the least common values and print result
+        int leastCommon = arr
+            .subList(0, 3)
+            .stream()
+            .map(x -> Integer.parseInt(x))
+            .reduce(1, (x, y) -> x*y);
+
+        System.out.printf(
+            "Most common 3: %d, Least common 3: %d\n",
+            mostCommon,
+            leastCommon
+        );
     }
 }
